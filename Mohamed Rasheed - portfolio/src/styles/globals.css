@@ -1,0 +1,167 @@
+/* ===========================
+   CSS VARIABLES & BASE STYLES
+   =========================== */
+
+:root[data-theme="dark"] {
+  --bg-primary: #080c14;
+  --bg-secondary: #0d1321;
+  --bg-card: #111827;
+  --bg-card-hover: #162032;
+  --border: rgba(0, 212, 255, 0.12);
+  --border-hover: rgba(0, 212, 255, 0.35);
+  --text-primary: #e8f4fd;
+  --text-secondary: #8ba4be;
+  --text-muted: #4a6478;
+  --accent: #00d4ff;
+  --accent-glow: rgba(0, 212, 255, 0.15);
+  --accent-secondary: #ff6b35;
+  --accent-purple: #a855f7;
+  --nav-bg: rgba(8, 12, 20, 0.85);
+  --scrollbar-thumb: #1e3a4a;
+  --noise-opacity: 0.03;
+}
+
+:root[data-theme="light"] {
+  --bg-primary: #f0f6ff;
+  --bg-secondary: #e8f0fb;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f5faff;
+  --border: rgba(0, 100, 180, 0.12);
+  --border-hover: rgba(0, 100, 180, 0.35);
+  --text-primary: #0a1628;
+  --text-secondary: #3a5a7a;
+  --text-muted: #7a9ab8;
+  --accent: #0077cc;
+  --accent-glow: rgba(0, 119, 204, 0.1);
+  --accent-secondary: #e85d20;
+  --accent-purple: #7c3aed;
+  --nav-bg: rgba(240, 246, 255, 0.9);
+  --scrollbar-thumb: #bad4ee;
+  --noise-opacity: 0.015;
+}
+
+/* ===========================
+   RESET & BASE
+   =========================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Syne', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* Selection */
+::selection {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: var(--noise-opacity);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ===========================
+   TYPOGRAPHY
+   =========================== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+}
+
+code, .mono {
+  font-family: 'DM Mono', monospace;
+}
+
+/* ===========================
+   UTILITY CLASSES
+   =========================== */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section {
+  padding: 6rem 0;
+}
+
+.accent-text {
+  color: var(--accent);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===========================
+   ANT DESIGN OVERRIDES
+   =========================== */
+.ant-card {
+  background: var(--bg-card) !important;
+  border-color: var(--border) !important;
+  border-radius: 16px !important;
+  transition: all 0.3s ease !important;
+}
+
+.ant-card:hover {
+  border-color: var(--border-hover) !important;
+  background: var(--bg-card-hover) !important;
+}
+
+.ant-tag {
+  border-radius: 20px !important;
+  font-family: 'DM Mono', monospace !important;
+  font-size: 11px !important;
+}
+
+.ant-timeline-item-tail {
+  border-inline-start-color: var(--border) !important;
+}
+
+.ant-timeline-item-head {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+/* ===========================
+   SCROLL ANIMATION CLASSES
+   =========================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
